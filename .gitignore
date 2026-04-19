@@ -1,0 +1,40 @@
+# Environnement Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Variables d'environnement
+.env
+.env.local
+.env.production
+
+# Modèles Hugging Face (téléchargés automatiquement, volumineux)
+models/
+~/.cache/huggingface/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Couverture de tests
+.coverage
+htmlcov/

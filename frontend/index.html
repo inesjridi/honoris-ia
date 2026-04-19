@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honoris AI — Supervisor Académique | Université Centrale de Tunisie</title>
+  <meta name="description" content="Plateforme académique IA pour accompagner les étudiants de l'Université Centrale de Tunisie dans leurs Projets de Fin d'Études." />
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Icônes Lucide (CDN léger) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Feuille de style principale -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Favicon inline SVG (rouge UC) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SIDEBAR DE NAVIGATION GAUCHE
+  ═══════════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Logo et identité -->
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="10" fill="#E30613"/>
+          <path d="M18 7L28 12V20C28 25 23 29 18 31C13 29 8 25 8 20V12L18 7Z" fill="white" opacity="0.9"/>
+          <path d="M14 18L17 21L22 15" stroke="#E30613" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Honoris AI</span>
+          <span class="brand-sub">Supervisor Académique</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation principale -->
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigation</div>
+
+      <button class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Tableau de Bord</span>
+      </button>
+
+      <button class="nav-item" data-page="chat" onclick="navigateTo('chat')">
+        <i data-lucide="message-circle"></i>
+        <span>Chat IA</span>
+        <span class="nav-badge">Nouveau</span>
+      </button>
+
+      <button class="nav-item" data-page="evaluate" onclick="navigateTo('evaluate')">
+        <i data-lucide="bar-chart-2"></i>
+        <span>Évaluation PFE</span>
+      </button>
+
+      <button class="nav-item" data-page="guide" onclick="navigateTo('guide')">
+        <i data-lucide="map"></i>
+        <span>Guide de Projet</span>
+      </button>
+
+      <button class="nav-item" data-page="presentation" onclick="navigateTo('presentation')">
+        <i data-lucide="presentation"></i>
+        <span>Coach Soutenance</span>
+      </button>
+
+      <button class="nav-item" data-page="library" onclick="navigateTo('library')">
+        <i data-lucide="library"></i>
+        <span>Bibliothèque PFE</span>
+      </button>
+    </nav>
+
+    <!-- Pied de sidebar -->
+    <div class="sidebar-footer">
+      <div class="university-badge">
+        <div class="university-logo-placeholder">UC</div>
+        <div class="university-info">
+          <span class="university-name">Université Centrale</span>
+          <span class="university-network">Honoris United Universities</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bouton toggle sidebar (mobile) -->
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+    <i data-lucide="menu"></i>
+  </button>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       ZONE DE CONTENU PRINCIPAL
+  ═══════════════════════════════════════════════════════════ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ──────────────────────────────────────────
+         PAGE : DASHBOARD
+    ────────────────────────────────────────── -->
+    <section class="page active" id="page-dashboard">
+
+      <!-- En-tête de page -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Bienvenue sur Honoris AI 👋</h1>
+          <p class="page-subtitle">Votre superviseur académique intelligent — Prêt à vous accompagner dans votre PFE</p>
+        </div>
+      </div>
+
+      <!-- Bannière de bienvenue -->
+      <div class="welcome-banner">
+        <div class="welcome-content">
+          <div class="welcome-avatar">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+          <div class="welcome-text">
+            <h2>Prof. Honoris est prêt à vous aider</h2>
+            <p>Posez vos questions sur le PFE, évaluez votre idée de projet, ou explorez la bibliothèque des anciens travaux. Je suis là pour vous guider vers l'excellence académique.</p>
+            <button class="btn btn-primary" onclick="navigateTo('chat')">
+              <i data-lucide="message-circle"></i>
+              Démarrer une conversation
+            </button>
+          </div>
+        </div>
+        <div class="welcome-decoration"></div>
+      </div>
+
+      <!-- Cartes de statistiques -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="--icon-color: #E30613;">
+            <i data-lucide="folder-open"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">12</span>
+            <span class="stat-label">PFE archivés</span>
+          </div>
+          <div class="stat-trend">
+            <i data-lucide="trending-up"></i> +3 cette année
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="--icon-color: #0B1E33;">
+            <i data-lucide="users"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">3</span>
+            <span class="stat-label">Filières disponibles</span>
+          </div>
+          <div class="stat-trend">
+            <i data-lucide="check-circle"></i> Info, Gestion, Finance
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="--icon-color: #16a34a;">
+            <i data-lucide="brain"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">5</span>
+            <span class="stat-label">Outils IA disponibles</span>
+          </div>
+          <div class="stat-trend">
+            <i data-lucide="zap"></i> Propulsé par DialoGPT
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="--icon-color: #7c3aed;">
+            <i data-lucide="award"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Local & Sécurisé</span>
+          </div>
+          <div class="stat-trend">
+            <i data-lucide="shield"></i> Aucune donnée externe
+          </div>
+        </div>
+      </div>
+
+      <!-- Accès rapide -->
+      <h2 class="section-title">Accès Rapide</h2>
+      <div class="quick-access-grid">
+
+        <div class="quick-card" onclick="navigateTo('chat')">
+          <div class="quick-card-icon" style="--qc-color: #E30613;">
+            <i data-lucide="message-circle"></i>
+          </div>
+          <h3>Chat avec Prof. Honoris</h3>
+          <p>Posez vos questions sur le PFE, les méthodologies et les technologies</p>
+          <span class="quick-card-link">Commencer <i data-lucide="arrow-right"></i></span>
+        </div>
+
+        <div class="quick-card" onclick="navigateTo('evaluate')">
+          <div class="quick-card-icon" style="--qc-color: #f59e0b;">
+            <i data-lucide="bar-chart-2"></i>
+          </div>
+          <h3>Évaluer mon Idée de PFE</h3>
+          <p>Obtenez un score, des forces et faiblesses de votre projet</p>
+          <span class="quick-card-link">Évaluer <i data-lucide="arrow-right"></i></span>
+        </div>
+
+        <div class="quick-card" onclick="navigateTo('guide')">
+          <div class="quick-card-icon" style="--qc-color: #0B1E33;">
+            <i data-lucide="map"></i>
+          </div>
+          <h3>Générer un Guide de Projet</h3>
+          <p>Planning semaine par semaine adapté à votre méthodologie</p>
+          <span class="quick-card-link">Générer <i data-lucide="arrow-right"></i></span>
+        </div>
+
+        <div class="quick-card" onclick="navigateTo('presentation')">
+          <div class="quick-card-icon" style="--qc-color: #16a34a;">
+            <i data-lucide="presentation"></i>
+          </div>
+          <h3>Préparer ma Soutenance</h3>
+          <p>Plan de slides, script de discours et conseils de posture</p>
+          <span class="quick-card-link">Préparer <i data-lucide="arrow-right"></i></span>
+        </div>
+
+        <div class="quick-card" onclick="navigateTo('library')">
+          <div class="quick-card-icon" style="--qc-color: #7c3aed;">
+            <i data-lucide="library"></i>
+          </div>
+          <h3>Bibliothèque des PFE</h3>
+          <p>Consultez 12 anciens projets pour vous inspirer</p>
+          <span class="quick-card-link">Explorer <i data-lucide="arrow-right"></i></span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────
+         PAGE : CHAT IA
+    ────────────────────────────────────────── -->
+    <section class="page" id="page-chat">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Chat avec Prof. Honoris</h1>
+          <p class="page-subtitle">Votre superviseur IA — Disponible 24h/24 pour répondre à vos questions PFE</p>
+        </div>
+        <button class="btn btn-outline" onclick="clearChat()">
+          <i data-lucide="trash-2"></i> Effacer la conversation
+        </button>
+      </div>
+
+      <div class="chat-container">
+        <!-- Zone des messages -->
+        <div class="chat-messages" id="chatMessages">
+          <!-- Message d'accueil initial -->
+          <div class="message assistant-message">
+            <div class="message-avatar">
+              <i data-lucide="graduation-cap"></i>
+            </div>
+            <div class="message-content">
+              <div class="message-bubble">
+                <strong>Prof. Honoris</strong> — Bonjour ! Je suis votre superviseur académique IA de l'Université Centrale de Tunisie. Je suis spécialisé dans l'accompagnement des PFE. Comment puis-je vous aider aujourd'hui ? 🎓
+              </div>
+              <span class="message-time">Maintenant</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestions rapides -->
+        <div class="chat-suggestions" id="chatSuggestions">
+          <p class="suggestions-label">Questions fréquentes :</p>
+          <div class="suggestions-chips">
+            <button class="chip" onclick="sendSuggestion('Comment choisir mon sujet de PFE ?')">💡 Choisir mon sujet</button>
+            <button class="chip" onclick="sendSuggestion('Comment préparer ma soutenance ?')">🎤 Préparer la soutenance</button>
+            <button class="chip" onclick="sendSuggestion('Quand ont lieu les soutenances ?')">📅 Dates des soutenances</button>
+            <button class="chip" onclick="sendSuggestion('Quelle méthodologie choisir pour mon PFE ?')">⚙️ Choisir une méthodologie</button>
+            <button class="chip" onclick="sendSuggestion('Quelles technologies recommandes-tu pour un PFE informatique ?')">💻 Technologies recommandées</button>
+          </div>
+        </div>
+
+        <!-- Zone de saisie -->
+        <div class="chat-input-area">
+          <div class="chat-input-wrapper">
+            <textarea
+              id="chatInput"
+              class="chat-input"
+              placeholder="Posez votre question à Prof. Honoris..."
+              rows="1"
+              onkeydown="handleChatKeydown(event)"
+              oninput="autoResizeTextarea(this)"
+            ></textarea>
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+              <i data-lucide="send"></i>
+            </button>
+          </div>
+          <p class="chat-disclaimer">
+            <i data-lucide="info"></i>
+            Les réponses sont générées localement par DialoGPT. Pour des conseils médicaux ou juridiques, consultez un professionnel.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────
+         PAGE : ÉVALUATION PFE
+    ────────────────────────────────────────── -->
+    <section class="page" id="page-evaluate">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Évaluation de Votre Idée de PFE</h1>
+          <p class="page-subtitle">Obtenez une analyse complète en 9 points avec score, forces, faiblesses et recommandations</p>
+        </div>
+      </div>
+
+      <div class="two-col-layout">
+        <!-- Formulaire -->
+        <div class="form-panel">
+          <div class="panel-card">
+            <h2 class="panel-title">
+              <i data-lucide="pencil"></i> Décrivez votre projet
+            </h2>
+
+            <div class="form-group">
+              <label class="form-label" for="evalTitle">Titre du Projet PFE *</label>
+              <input type="text" id="evalTitle" class="form-input"
+                placeholder="Ex: Système de recommandation e-commerce par IA"
+                maxlength="150" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="evalField">Filière *</label>
+              <select id="evalField" class="form-select">
+                <option value="">— Sélectionner votre filière —</option>
+                <option value="Informatique">Informatique / Génie Logiciel</option>
+                <option value="Intelligence Artificielle">Intelligence Artificielle</option>
+                <option value="Réseaux & Télécommunications">Réseaux & Télécommunications</option>
+                <option value="Gestion">Gestion / Management</option>
+                <option value="Finance">Finance & Comptabilité</option>
+                <option value="Marketing">Marketing & Communication</option>
+                <option value="Génie Civil">Génie Civil</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="evalDescription">
+                Description du Projet *
+                <span class="char-count" id="evalDescCount">0 / 1000</span>
+              </label>
+              <textarea id="evalDescription" class="form-textarea"
+                placeholder="Décrivez votre idée de PFE en détail : problématique, objectifs, approche envisagée, public cible, impact attendu..."
+                rows="6" maxlength="1000"
+                oninput="updateCharCount('evalDescription', 'evalDescCount', 1000)"
+              ></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-full" id="evalBtn" onclick="submitEvaluation()">
+              <i data-lucide="zap"></i>
+              Analyser mon projet
+            </button>
+          </div>
+        </div>
+
+        <!-- Résultats -->
+        <div class="result-panel" id="evalResults">
+          <div class="empty-state">
+            <div class="empty-icon">
+              <i data-lucide="bar-chart-2"></i>
+            </div>
+            <h3>Votre analyse apparaîtra ici</h3>
+            <p>Remplissez le formulaire et cliquez sur "Analyser" pour obtenir votre évaluation complète en 9 points.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────
+         PAGE : GUIDE DE PROJET
+    ────────────────────────────────────────── -->
+    <section class="page" id="page-guide">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Générateur de Guide de Projet</h1>
+          <p class="page-subtitle">Obtenez un planning détaillé semaine par semaine adapté à votre méthodologie</p>
+        </div>
+      </div>
+
+      <div class="two-col-layout">
+        <!-- Formulaire -->
+        <div class="form-panel">
+          <div class="panel-card">
+            <h2 class="panel-title">
+              <i data-lucide="settings"></i> Paramètres du projet
+            </h2>
+
+            <div class="form-group">
+              <label class="form-label" for="guideTitle">Titre du Projet *</label>
+              <input type="text" id="guideTitle" class="form-input"
+                placeholder="Ex: Application de gestion de stocks intelligente" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="guideField">Filière *</label>
+              <select id="guideField" class="form-select">
+                <option value="">— Sélectionner votre filière —</option>
+                <option value="Informatique">Informatique / Génie Logiciel</option>
+                <option value="Intelligence Artificielle">Intelligence Artificielle</option>
+                <option value="Gestion">Gestion / Management</option>
+                <option value="Finance">Finance & Comptabilité</option>
+                <option value="Génie Civil">Génie Civil</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="guideDuration">Durée du Stage *</label>
+              <select id="guideDuration" class="form-select">
+                <option value="4 mois">4 mois (standard Licence)</option>
+                <option value="5 mois">5 mois</option>
+                <option value="6 mois">6 mois (standard Master/Ingénierie)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="guideMethodology">Méthodologie *</label>
+              <select id="guideMethodology" class="form-select">
+                <option value="Agile">Agile (recommandé pour projets web/mobile)</option>
+                <option value="Scrum">SCRUM (framework Agile)</option>
+                <option value="Cycle en V">Cycle en V (projets aux exigences fixes)</option>
+              </select>
+              <p class="form-hint">💡 Pour les projets informatiques, la méthode Agile est généralement recommandée.</p>
+            </div>
+
+            <button class="btn btn-primary btn-full" id="guideBtn" onclick="submitGuide()">
+              <i data-lucide="map"></i>
+              Générer mon guide de projet
+            </button>
+          </div>
+        </div>
+
+        <!-- Résultats -->
+        <div class="result-panel" id="guideResults">
+          <div class="empty-state">
+            <div class="empty-icon">
+              <i data-lucide="map"></i>
+            </div>
+            <h3>Votre guide apparaîtra ici</h3>
+            <p>Définissez les paramètres de votre projet pour obtenir un planning détaillé et personnalisé.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────
+         PAGE : COACH SOUTENANCE
+    ────────────────────────────────────────── -->
+    <section class="page" id="page-presentation">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Coach Soutenance</h1>
+          <p class="page-subtitle">Plan de slides, script de discours et conseils de posture pour réussir votre soutenance</p>
+        </div>
+      </div>
+
+      <div class="two-col-layout">
+        <!-- Formulaire -->
+        <div class="form-panel">
+          <div class="panel-card">
+            <h2 class="panel-title">
+              <i data-lucide="mic"></i> Votre soutenance
+            </h2>
+
+            <div class="form-group">
+              <label class="form-label" for="presTitle">Titre du PFE *</label>
+              <input type="text" id="presTitle" class="form-input"
+                placeholder="Ex: Développement d'une application mobile de gestion RH" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="presDuration">Durée de Soutenance *</label>
+              <select id="presDuration" class="form-select">
+                <option value="15 minutes">15 minutes</option>
+                <option value="20 minutes" selected>20 minutes (standard)</option>
+                <option value="25 minutes">25 minutes</option>
+                <option value="30 minutes">30 minutes</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="presField">Filière (optionnel)</label>
+              <select id="presField" class="form-select">
+                <option value="">— Sélectionner (optionnel) —</option>
+                <option value="Informatique">Informatique</option>
+                <option value="Gestion">Gestion</option>
+                <option value="Finance">Finance</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary btn-full" id="presBtn" onclick="submitPresentation()">
+              <i data-lucide="presentation"></i>
+              Générer mon plan de soutenance
+            </button>
+          </div>
+
+          <!-- Conseils rapides -->
+          <div class="panel-card tips-card">
+            <h2 class="panel-title">
+              <i data-lucide="lightbulb"></i> Le saviez-vous ?
+            </h2>
+            <ul class="tips-list">
+              <li><strong>1 slide = 1-1.5 minute</strong> en moyenne</li>
+              <li>Répétez au moins <strong>5 fois</strong> avant le jour J</li>
+              <li>Regardez le jury, <strong>pas l'écran</strong></li>
+              <li>Une démonstration live <strong>impressionne toujours</strong></li>
+              <li>Préparez des réponses aux <strong>questions probables</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Résultats -->
+        <div class="result-panel" id="presResults">
+          <div class="empty-state">
+            <div class="empty-icon">
+              <i data-lucide="presentation"></i>
+            </div>
+            <h3>Votre plan de soutenance apparaîtra ici</h3>
+            <p>Renseignez le titre de votre PFE et la durée de soutenance pour obtenir un plan complet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────
+         PAGE : BIBLIOTHÈQUE PFE
+    ────────────────────────────────────────── -->
+    <section class="page" id="page-library">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Bibliothèque des PFE</h1>
+          <p class="page-subtitle">Explorez les anciens projets de fin d'études pour vous inspirer</p>
+        </div>
+      </div>
+
+      <!-- Barre de filtres -->
+      <div class="library-filters">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="librarySearch"
+            placeholder="Rechercher par titre, mot-clé..."
+            oninput="filterLibrary()" />
+        </div>
+
+        <div class="filter-chips" id="fieldFilters">
+          <button class="filter-chip active" data-field="" onclick="setFieldFilter(this, '')">Tous</button>
+          <!-- Les filtres par filière sont chargés dynamiquement -->
+        </div>
+      </div>
+
+      <!-- Compteur -->
+      <p class="library-count" id="libraryCount">Chargement des projets...</p>
+
+      <!-- Grille de projets -->
+      <div class="library-grid" id="libraryGrid">
+        <!-- Chargé dynamiquement par library.js -->
+        <div class="loading-skeleton"></div>
+        <div class="loading-skeleton"></div>
+        <div class="loading-skeleton"></div>
+      </div>
+
+      <!-- Modal détail PFE -->
+      <div class="modal-overlay" id="pfeModal" onclick="closePFEModal(event)">
+        <div class="modal-card" id="pfeModalContent">
+          <!-- Contenu chargé dynamiquement -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       INDICATEUR DE CHARGEMENT GLOBAL
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="global-loader" id="globalLoader">
+    <div class="loader-spinner"></div>
+    <p>Prof. Honoris réfléchit...</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       TOAST NOTIFICATIONS
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCRIPTS JAVASCRIPT
+  ═══════════════════════════════════════════════════════════ -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/evaluate.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/presentation.js"></script>
+  <script src="js/library.js"></script>
+
+  <!-- Initialisation des icônes Lucide -->
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
